@@ -72,6 +72,13 @@ public class SecurityConfig {
                 .requestMatchers(HttpMethod.PUT, "/api/v1/boletas/**").hasRole("ADMINISTRADOR")
                 .requestMatchers(HttpMethod.DELETE, "/api/v1/boletas/**").authenticated()
 
+                // DETALLE VENTAS: Crear y ver detalle de compra cualquier logueado; listar todo/editar/borrar solo Administrador
+                .requestMatchers(HttpMethod.POST, "/api/v1/detalle-ventas/**").authenticated()
+                .requestMatchers(HttpMethod.GET, "/api/v1/detalle-ventas/listar").hasRole("ADMINISTRADOR")
+                .requestMatchers(HttpMethod.GET, "/api/v1/detalle-ventas/**").authenticated()
+                .requestMatchers(HttpMethod.PUT, "/api/v1/detalle-ventas/**").hasRole("ADMINISTRADOR")
+                .requestMatchers(HttpMethod.DELETE, "/api/v1/detalle-ventas/**").hasRole("ADMINISTRADOR")
+
                 // Cualquier otra ruta requiere estar autenticado
                 .anyRequest().authenticated()
             )
