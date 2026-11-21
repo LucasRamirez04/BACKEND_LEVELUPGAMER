@@ -3,10 +3,12 @@ package duoc.levelupgamer.service;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 
 import duoc.levelupgamer.models.entities.BoletaModel;
 import duoc.levelupgamer.repository.BoletaRepository;
 
+@Service 
 public class BoletaService {
 
     @Autowired
