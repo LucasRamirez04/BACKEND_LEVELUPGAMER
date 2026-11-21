@@ -69,8 +69,9 @@ public class SecurityConfig {
                 // BOLETAS: Emitir (POST) cualquier usuario logueado; listar/editar/borrar solo Administrador
                 .requestMatchers(HttpMethod.POST, "/api/v1/boletas/**").authenticated()
                 .requestMatchers(HttpMethod.GET, "/api/v1/boletas/**").hasRole("ADMINISTRADOR")
+                .requestMatchers(HttpMethod.GET, "/api/v1/boletas/**").authenticated()
                 .requestMatchers(HttpMethod.PUT, "/api/v1/boletas/**").hasRole("ADMINISTRADOR")
-                .requestMatchers(HttpMethod.DELETE, "/api/v1/boletas/**").authenticated()
+                .requestMatchers(HttpMethod.DELETE, "/api/v1/boletas/**").hasRole("ADMINISTRADOR")
 
                 // DETALLE VENTAS: Crear y ver detalle de compra cualquier logueado; listar todo/editar/borrar solo Administrador
                 .requestMatchers(HttpMethod.POST, "/api/v1/detalle-ventas/**").authenticated()
