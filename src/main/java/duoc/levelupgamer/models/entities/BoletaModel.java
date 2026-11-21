@@ -20,7 +20,7 @@ public class BoletaModel {
     private int id_boleta;
 
     @OneToOne 
-    @JoinColumn(name = "id_usuario", nullable = false)
+    @JoinColumn(name = "id_venta", nullable = false)
     private VentaModel venta;
 
     @Column (nullable = false)
