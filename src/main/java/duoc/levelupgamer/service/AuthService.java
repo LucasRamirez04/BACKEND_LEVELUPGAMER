@@ -35,7 +35,9 @@ public class AuthService {
         if (nuevoUsuario.getRol() == null || nuevoUsuario.getRol().isBlank()) {
             nuevoUsuario.setRol("Cliente");
         }
-        
+
+        // Todo usuario nuevo parte con 0 puntos, aunque los mande en el JSON
+        nuevoUsuario.setPuntos_levelup(0);
         usuarioRepository.save(nuevoUsuario);
         return true;
     }

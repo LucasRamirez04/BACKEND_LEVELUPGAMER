@@ -40,4 +40,7 @@ public class UsuarioModel {
 
     @Column(nullable = false)
     private String rol;
+
+    @Column(nullable = false)
+    private int puntos_levelup;
 }
