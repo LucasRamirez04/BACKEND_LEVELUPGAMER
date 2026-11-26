@@ -24,7 +24,7 @@ public class AuthService {
 
     // Devuelve false si el correo ya existe
     public boolean registrar(UsuarioModel nuevoUsuario) {
-        if (usuarioRepository.existsByCorreo(nuevoUsuario.getCorreo())) {
+                if (usuarioRepository.findByCorreo(nuevoUsuario.getCorreo()).isPresent()) {
             return false;
         }
         
