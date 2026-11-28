@@ -1,9 +1,11 @@
 package duoc.levelupgamer.service;
 
 import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
 import duoc.levelupgamer.models.entities.DetalleVentaModel;
 import duoc.levelupgamer.models.entities.ProductoModel;
 import duoc.levelupgamer.models.entities.VentaModel;
@@ -42,7 +44,7 @@ public class DetalleVentaService {
         return detalleVentaRepository.findByVenta(venta);
     }
 
-    // Devuelve null si la venta o el producto no existen
+    // Devuelve null si la venta o el producto no existen, o si no hay stock suficiente
     public DetalleVentaModel guardar(DetalleVentaModel detalle) {
         if (detalle.getVenta() == null || detalle.getProducto() == null) {
             return null;
@@ -55,6 +57,17 @@ public class DetalleVentaService {
         if (producto == null) {
             return null;
         }
+
+        // Validar cantidad y stock disponible
+        int cantidad = detalle.getCantidad_producto();
+        if (cantidad <= 0 || producto.getStock_producto() < cantidad) {
+            return null;
+        }
+
+        // Descontar el stock y guardar el producto actualizado
+        producto.setStock_producto(producto.getStock_producto() - cantidad);
+        productoRepository.save(producto);
+
         detalle.setVenta(venta);
         detalle.setProducto(producto);
         // El precio se congela: se copia del producto al momento de la compra
