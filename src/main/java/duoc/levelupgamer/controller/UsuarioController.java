@@ -24,7 +24,7 @@ public class UsuarioController {
     @Autowired
     private UsuarioService usuarioService;
 
-    @GetMapping
+    @GetMapping("/listar")
     public List<UsuarioModel> listarUsuarios() {
         return usuarioService.listarUsuarios();
     }
