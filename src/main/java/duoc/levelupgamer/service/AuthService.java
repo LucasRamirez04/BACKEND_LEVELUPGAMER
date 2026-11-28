@@ -24,13 +24,13 @@ public class AuthService {
 
     // Devuelve false si el correo ya existe
     public boolean registrar(UsuarioModel nuevoUsuario) {
-                if (usuarioRepository.findByCorreo(nuevoUsuario.getCorreo()).isPresent()) {
+        if (usuarioRepository.findByCorreo(nuevoUsuario.getCorreo()).isPresent()) {
             return false;
         }
-        
+
         // Encriptamos la contraseña antes de guardar en la base de datos
         nuevoUsuario.setContrasena(passwordEncoder.encode(nuevoUsuario.getContrasena()));
-        
+
         // Si viene sin rol desde el formulario de registro, le asignamos "Cliente" por defecto
         if (nuevoUsuario.getRol() == null || nuevoUsuario.getRol().isBlank()) {
             nuevoUsuario.setRol("Cliente");
@@ -45,19 +45,20 @@ public class AuthService {
     // Devuelve null si las credenciales no son válidas
     public AuthResponse login(LoginRequest request) {
         UsuarioModel usuario = usuarioRepository.findByCorreo(request.getCorreo()).orElse(null);
-        
+
         // Comparamos la contraseña ingresada contra el hash guardado en BD
         if (usuario == null || !passwordEncoder.matches(request.getContrasena(), usuario.getContrasena())) {
             return null;
         }
-        
+
         String token = jwtService.generarToken(usuario.getCorreo(), usuario.getRol());
         return new AuthResponse(
-                token, 
-                "Bearer", 
-                jwtService.getExpiracionSegundos(), 
-                usuario.getRol(), 
-                usuario.getNombres()
+                token,
+                "Bearer",
+                jwtService.getExpiracionSegundos(),
+                usuario.getRol(),
+                usuario.getNombres(),
+                usuario.getId_usuario()
         );
     }
 }

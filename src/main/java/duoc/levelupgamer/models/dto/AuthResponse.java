@@ -11,4 +11,5 @@ public class AuthResponse {
     private long expiresIn;
     private String rol;
     private String nombres;
+    private int id_usuario;
 }
